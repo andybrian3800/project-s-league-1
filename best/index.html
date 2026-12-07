@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Fall MES S-League 최고의 명장면</title>
+<meta name="description" content="MES 부원 투표로 2026 Fall S-League 최고의 명장면을 선정합니다. 1인 최대 3표, 12월 16일(수) 23:59 마감.">
+<meta property="og:title" content="2026 Fall MES S-League 최고의 명장면">
+<meta property="og:description" content="1인 최대 3표 · 12월 16일(수) 23:59 마감 · 12월 17일(목) 시상">
+<meta property="og:image" content="hero.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#0c0c0c;--sub:#666;--line:#e3e3e3;--soft:#f4f4f4;--red:#e4002b}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:clip}
+button{font:inherit;border:0;cursor:pointer}
+.in{max-width:1180px;margin:0 auto;padding:0 max(24px,4vw)}
+
+.hero{position:relative;height:min(64vh,580px);min-height:380px;color:#fff;overflow:hidden;background:#1d3b24}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.15) 65%),linear-gradient(transparent 50%,rgba(0,0,0,.45))}
+.hero .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:44px}
+.tag{align-self:flex-start;background:var(--red);font-weight:800;font-size:14px;padding:6px 10px}
+.tag.end{background:#fff;color:var(--ink)}
+h1{font-size:clamp(36px,5.2vw,60px);font-weight:900;line-height:1.18;letter-spacing:-.03em;margin-top:16px}
+.hs{font-size:clamp(15px,1.6vw,18px);margin-top:14px;opacity:.92}
+.dates{display:flex;gap:20px;flex-wrap:wrap;margin-top:6px;font-size:15px;opacity:.85}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding-top:40px;padding-bottom:120px}
+h2{font-size:24px;font-weight:900;letter-spacing:-.03em;border-bottom:3px solid var(--ink);padding-bottom:10px}
+
+.gate{background:var(--soft);padding:22px;margin-bottom:36px}
+.gate h3{font-size:18px;font-weight:800}
+.gate p{font-size:14px;color:var(--sub);margin-top:4px;line-height:1.5}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-top:14px}
+input{font:inherit;font-size:16px;border:1px solid #bbb;background:#fff;padding:13px 14px;border-radius:0;color:var(--ink)}
+input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.solid{background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:0 24px;min-height:48px}
+.solid:hover{background:#333}
+.solid:disabled{background:#bbb;cursor:not-allowed}
+.err{color:var(--red);font-size:14px;margin-top:8px;min-height:1.2em}
+.who{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px}
+.who b{font-weight:800}
+.textbtn{background:none;color:var(--sub);text-decoration:underline;font-size:14px}
+
+.row{display:grid;grid-template-columns:48px 260px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.n{font-size:36px;font-weight:900;color:#d0d0d0;text-align:center;font-variant-numeric:tabular-nums}
+.row video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+.p{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.mm{font-size:15px;color:var(--sub);margin-top:4px}
+.v{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:12px 22px;font-weight:800;font-size:15px;min-width:96px;white-space:nowrap}
+.v:hover:not(:disabled){background:var(--soft)}
+.v:disabled{opacity:.35;cursor:not-allowed}
+.row.sel .v{background:var(--red);border-color:var(--red);color:#fff}
+.row.sel .n{color:var(--red)}
+
+.side{background:var(--soft);padding:22px;align-self:start;position:sticky;top:20px}
+.side h3{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.cnt{font-size:14px;color:var(--sub);margin-top:2px}
+.lr{display:grid;grid-template-columns:18px minmax(0,1fr) max-content;gap:6px 8px;font-size:15px;font-weight:600;margin-top:14px}
+.lr .k{color:#999;font-variant-numeric:tabular-nums}
+.lr .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .c{font-variant-numeric:tabular-nums}
+.lb{grid-column:2/-1;height:8px;background:#ddd}
+.lb i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.lr:first-of-type .k,.lr:first-of-type .c{color:var(--red)}
+.lr:first-of-type .lb i{background:var(--red)}
+.side small{display:block;font-size:13px;color:#888;margin-top:16px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--ink);z-index:10}
+.bar .in{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.left{flex:1;font-size:16px;font-weight:600;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.left b{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.slots{display:flex;gap:5px}
+.slots i{width:26px;height:8px;background:var(--red)}
+.slots i.used{background:#ddd}
+
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:100px}
+
+@media(max-width:960px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:720px){
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}
+  .n{display:none}.row video{grid-column:1/-1}.p{font-size:19px}
+  form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form .solid{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="hero.jpg" alt="경기 전 원을 그려 모인 MES 선수들">
+  <div class="in">
+    <span class="tag" id="tag">투표 진행 중</span>
+    <h1>최고의<br>명장면</h1>
+    <p class="hs">2026 Fall MES S-League · 후보 8개 · 1인 최대 3표</p>
+    <p class="dates"><span>투표 마감 12월 16일(수) 23:59</span><span>시상 12월 17일(목)</span></p>
+  </div>
+</header>
+
+<div class="in main">
+  <main>
+    <section class="gate" id="gate">
+      <h3>투표 참여</h3>
+      <p>학번당 1회 제출할 수 있으며 제출 후에는 변경할 수 없습니다. 타인의 학번으로 투표한 경우 무효 처리됩니다.</p>
+      <form id="loginForm">
+        <input id="sid" inputmode="numeric" maxlength="10" placeholder="학번 10자리" autocomplete="off" aria-label="학번" required>
+        <input id="name" maxlength="20" placeholder="이름" autocomplete="off" aria-label="이름" required>
+        <button class="solid">투표 시작</button>
+      </form>
+      <div class="err" id="loginErr"></div>
+    </section>
+    <section class="gate who" id="who" hidden>
+      <span id="whoText"></span>
+      <button class="textbtn" id="logout">다른 학번으로 참여</button>
+    </section>
+    <section class="gate" id="closedBox" hidden>
+      <h3>투표가 마감되었습니다</h3>
+      <p>최종 결과는 12월 17일(목) 시상식에서 발표합니다.</p>
+    </section>
+
+    <h2>후보 장면</h2>
+    <div id="list"></div>
+  </main>
+
+  <aside class="side">
+    <h3><span class="live"></span>실시간 득표</h3>
+    <p class="cnt" id="voters">집계 중</p>
+    <div id="rank"></div>
+    <small>5초마다 자동으로 갱신됩니다.</small>
+  </aside>
+</div>
+
+<footer><div class="in"><span>MES 기계공학부 축구동아리</span><span>최종 결과는 12월 17일(목) 시상식에서 발표합니다.</span></div></footer>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <div class="left">남은 표 <b id="left">3</b> / 3 <span class="slots" id="slots"></span></div>
+    <button class="solid" id="submit" disabled>투표 제출</button>
+  </div>
+</div>
+
+<script>
+{
+/* Supabase 공개키는 브라우저에 노출되는 게 정상. 실제 권한은 setup.sql 함수로만 제한된다 */
+const SUPA = { url: 'https://mfbokjeutschjcflxvrs.supabase.co', key: 'PUBLISHABLE_KEY' };
+const DEADLINE = new Date('2026-12-16T23:59:59+09:00');
+const MAX = 3;
+const CLIPS = [  // id = v/{id}.mp4
+  [1, '박민서 선제골', 'vs 플러렌 · 리그 3R'],
+  [2, '조민준 칩슛', 'vs 플러렌 · 리그 3R'],
+  [3, '장은성 퇴장', 'vs 플러렌 · 리그 3R'],
+  [4, '김성태 프리킥 골', 'vs 반달 · 리그 4R'],
+  [5, '김민재 프리킥 골', 'vs 헤르메스 · 6강'],
+  [6, '김민영 극대노', 'vs 헤르메스 · 6강'],
+  [7, '김명진 선제골', 'vs 파이어볼스 · 3·4위전'],
+  [8, '남윤종 승부차기 선방', 'vs 파이어볼스 · 3·4위전'],
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const picked = new Set();
+let me = null;  // { sid, name, voted }
+const closed = () => Date.now() > DEADLINE;
+
+async function rpc(fn, body = {}) {
+  const r = await fetch(`${SUPA.url}/rest/v1/rpc/${fn}`, {
+    method: 'POST', headers: { apikey: SUPA.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  });
+  const data = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((data && data.message) || '일시적인 오류입니다. 잠시 후 다시 시도하세요.');
+  return data;
+}
+
+$('list').innerHTML = CLIPS.map(([id, t, m]) => `
+  <article class="row" id="c${id}">
+    <div class="n">${id}</div>
+    <video src="v/${id}.mp4" poster="v/${id}.jpg" controls playsinline preload="none"></video>
+    <div><div class="p">${t}</div><div class="mm">${m}</div></div>
+    <button class="v" data-id="${id}" aria-pressed="false">투표</button>
+  </article>`).join('');
+
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('.v');
+  if (!b) return;
+  if (!me) {
+    $('loginErr').textContent = '학번과 이름을 먼저 입력하세요.';
+    $('gate').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('sid').focus({ preventScroll: true });
+    return;
+  }
+  const id = +b.dataset.id;
+  if (picked.has(id)) picked.delete(id); else if (picked.size < MAX) picked.add(id);
+  render();
+});
+/* 영상 하나를 재생하면 나머지는 정지 */
+document.addEventListener('play', e => document.querySelectorAll('video').forEach(v => v !== e.target && v.pause()), true);
+
+function render() {
+  const end = closed(), canVote = me && !me.voted && !end;
+  CLIPS.forEach(([id]) => {
+    const on = picked.has(id), b = document.querySelector(`.v[data-id="${id}"]`);
+    $('c' + id).classList.toggle('sel', on);
+    b.textContent = on ? '선택됨' : '투표';
+    b.setAttribute('aria-pressed', on);
+    b.disabled = end || (me && (!canVote || (!on && picked.size >= MAX)));
+  });
+  $('gate').hidden = !!me || end;
+  $('closedBox').hidden = !end;
+  $('who').hidden = !me || end;
+  $('bar').hidden = !canVote;
+  if (me) $('whoText').innerHTML = me.voted
+    ? `<b>${esc(me.name)}</b>님은 투표를 완료했습니다. 참여해 주셔서 감사합니다.`
+    : `<b>${esc(me.name)}</b> (${esc(me.sid)})님, 최대 ${MAX}개 장면을 선택한 뒤 제출하세요.`;
+  $('left').textContent = MAX - picked.size;
+  $('slots').innerHTML = Array.from({ length: MAX }, (_, i) => `<i class="${i < picked.size ? 'used' : ''}"></i>`).join('');
+  $('submit').disabled = !picked.size;
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const sid = $('sid').value.trim(), name = $('name').value.trim();
+  $('loginErr').textContent = '';
+  if (!/^\d{10}$/.test(sid)) return void ($('loginErr').textContent = '학번 10자리를 숫자로 입력하세요.');
+  if (name.length < 2) return void ($('loginErr').textContent = '이름을 입력하세요.');
+  try {
+    me = { sid, name, voted: await rpc('best_voted', { p_sid: sid }) };
+    sessionStorage.setItem('mes_best_me', JSON.stringify({ sid, name }));
+    render();
+  } catch (err) { $('loginErr').textContent = err.message; }
+});
+$('logout').onclick = () => { me = null; picked.clear(); sessionStorage.removeItem('mes_best_me'); render(); };
+
+$('submit').onclick = async () => {
+  const names = [...picked].map(id => CLIPS.find(c => c[0] === id)[1]);
+  if (!confirm(`다음 ${names.length}개 장면에 투표합니다. 제출 후에는 변경할 수 없습니다.\n\n${names.join('\n')}`)) return;
+  $('submit').disabled = true;
+  try {
+    await rpc('best_vote', { p_sid: me.sid, p_name: me.name, p_clips: [...picked] });
+    me.voted = true; picked.clear(); render(); loadResults();
+    $('who').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (err) {
+    alert(err.message);
+    if (err.message.includes('이미')) { me.voted = true; picked.clear(); }
+    render();
+  }
+};
+
+async function loadResults() {
+  try {
+    const { voters, counts } = await rpc('best_results');
+    const rows = CLIPS.map(([id, t]) => ({ t, n: counts[id] || 0 })).sort((a, b) => b.n - a.n);
+    const top = Math.max(1, rows[0].n);
+    $('voters').textContent = `참여 ${voters}명`;
+    $('rank').innerHTML = rows.map((r, i) => `
+      <div class="lr"><span class="k">${i + 1}</span><span class="t">${esc(r.t)}</span><span class="c">${r.n}표</span>
+        <span class="lb"><i style="width:${r.n / top * 100}%"></i></span></div>`).join('');
+  } catch (e) { $('voters').textContent = '집계를 불러오지 못했습니다. 잠시 후 다시 시도합니다.'; }
+}
+
+function tick() {
+  const ms = DEADLINE - Date.now();
+  if (ms <= 0) { $('tag').textContent = '투표 마감'; $('tag').classList.add('end'); render(); return; }
+  const d = Math.floor(ms / 864e5);
+  $('tag').textContent = `투표 진행 중 · ${d ? 'D-' + d : Math.floor(ms / 36e5) + '시간 ' + Math.floor(ms / 6e4) % 60 + '분 남음'}`;
+}
+
+(async () => {
+  const saved = JSON.parse(sessionStorage.getItem('mes_best_me') || 'null');
+  if (saved) try { me = { ...saved, voted: await rpc('best_voted', { p_sid: saved.sid }) }; } catch (e) {}
+  render(); tick(); loadResults();
+  setInterval(tick, 30e3);
+  setInterval(() => !document.hidden && loadResults(), 5e3);
+})();
+}
+</script>
+</body>
+</html>
