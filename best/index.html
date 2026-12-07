@@ -27,7 +27,7 @@ h1{font-size:clamp(36px,5.2vw,60px);font-weight:900;line-height:1.18;letter-spac
 .hs{font-size:clamp(15px,1.6vw,18px);margin-top:14px;opacity:.92}
 .dates{display:flex;gap:20px;flex-wrap:wrap;margin-top:6px;font-size:15px;opacity:.85}
 
-.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding-top:40px;padding-bottom:120px}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-top:40px;padding-bottom:120px}
 h2{font-size:24px;font-weight:900;letter-spacing:-.03em;border-bottom:3px solid var(--ink);padding-bottom:10px}
 
 .gate{background:var(--soft);padding:22px;margin-bottom:36px}
@@ -81,7 +81,8 @@ input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
 footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:100px}
 
-@media(max-width:960px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+.main.admin{grid-template-columns:minmax(0,1fr) 320px}
+@media(max-width:960px){.main.admin,.main{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media(max-width:720px){
   .row{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}
   .n{display:none}.row video{grid-column:1/-1}.p{font-size:19px}
@@ -101,7 +102,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
   </div>
 </header>
 
-<div class="in main">
+<div class="in main" id="main">
   <main>
     <section class="gate" id="gate">
       <h3>투표 참여</h3>
@@ -126,11 +127,11 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
     <div id="list"></div>
   </main>
 
-  <aside class="side">
-    <h3><span class="live"></span>실시간 득표</h3>
+  <aside class="side" id="side" hidden>
+    <h3><span class="live"></span>득표 현황 (관리자)</h3>
     <p class="cnt" id="voters">집계 중</p>
     <div id="rank"></div>
-    <small>5초마다 자동으로 갱신됩니다.</small>
+    <small>관리자에게만 보이며 5초마다 갱신됩니다.</small>
   </aside>
 </div>
 
@@ -164,6 +165,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const picked = new Set();
 let me = null;  // { sid, name, voted }
 const closed = () => Date.now() > DEADLINE;
+const isAdmin = () => me && me.sid === '2022314458' && me.name === '남윤종';  // 서버(best_results)에서도 같은 조건으로 확인
 
 async function rpc(fn, body = {}) {
   const r = await fetch(`${SUPA.url}/rest/v1/rpc/${fn}`, {
@@ -211,6 +213,8 @@ function render() {
   $('closedBox').hidden = !end;
   $('who').hidden = !me || end;
   $('bar').hidden = !canVote;
+  $('side').hidden = !isAdmin();
+  $('main').classList.toggle('admin', !!isAdmin());
   if (me) $('whoText').innerHTML = me.voted
     ? `<b>${esc(me.name)}</b>님은 투표를 완료했습니다. 참여해 주셔서 감사합니다.`
     : `<b>${esc(me.name)}</b> (${esc(me.sid)})님, 최대 ${MAX}개 장면을 선택한 뒤 제출하세요.`;
@@ -228,7 +232,7 @@ $('loginForm').addEventListener('submit', async e => {
   try {
     me = { sid, name, voted: await rpc('best_voted', { p_sid: sid }) };
     sessionStorage.setItem('mes_best_me', JSON.stringify({ sid, name }));
-    render();
+    render(); loadResults();
   } catch (err) { $('loginErr').textContent = err.message; }
 });
 $('logout').onclick = () => { me = null; picked.clear(); sessionStorage.removeItem('mes_best_me'); render(); };
@@ -249,8 +253,9 @@ $('submit').onclick = async () => {
 };
 
 async function loadResults() {
+  if (!isAdmin()) return;
   try {
-    const { voters, counts } = await rpc('best_results');
+    const { voters, counts } = await rpc('best_results', { p_sid: me.sid, p_name: me.name });
     const rows = CLIPS.map(([id, t]) => ({ t, n: counts[id] || 0 })).sort((a, b) => b.n - a.n);
     const top = Math.max(1, rows[0].n);
     $('voters').textContent = `참여 ${voters}명`;

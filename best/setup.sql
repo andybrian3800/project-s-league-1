@@ -36,16 +36,22 @@ returns boolean language sql security definer set search_path = public as $$
   select exists (select 1 from best_ballots where sid = p_sid)
 $$;
 
-create or replace function public.best_results()
-returns json language sql security definer set search_path = public as $$
-  select json_build_object(
+drop function if exists public.best_results();
+-- 결과는 관리자(남윤종)만 조회
+create or replace function public.best_results(p_sid text, p_name text)
+returns json language plpgsql security definer set search_path = public as $$
+begin
+  if p_sid is distinct from '2022314458' or btrim(p_name) is distinct from '남윤종' then
+    raise exception '권한이 없습니다';
+  end if;
+  return json_build_object(
     'voters', (select count(*) from best_ballots),
     'counts', coalesce((select json_object_agg(c, n) from
-                (select c, count(*) n from best_ballots, unnest(clips) c group by c) t), '{}'::json))
-$$;
+                (select c, count(*) n from best_ballots, unnest(clips) c group by c) t), '{}'::json));
+end $$;
 
 revoke all on public.best_ballots from anon, authenticated;
-grant execute on function public.best_vote(text, text, int[]), public.best_voted(text), public.best_results()
+grant execute on function public.best_vote(text, text, int[]), public.best_voted(text), public.best_results(text, text)
   to anon, authenticated;
 
 -- 시상 전 확인용 (SQL Editor에서 실행): 누가 무엇에 투표했는지
