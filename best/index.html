@@ -7,7 +7,7 @@
 <meta name="description" content="MES 부원 투표로 2026 Fall S-League 최고의 명장면을 선정합니다. 1인 최대 3표, 12월 16일(수) 23:59 마감.">
 <meta property="og:title" content="2026 Fall MES S-League 최고의 명장면">
 <meta property="og:description" content="1인 최대 3표 · 12월 16일(수) 23:59 마감 · 12월 17일(목) 시상">
-<meta property="og:image" content="hero.jpg">
+<meta property="og:image" content="hero/1.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--ink:#0c0c0c;--sub:#666;--line:#e3e3e3;--soft:#f4f4f4;--red:#e4002b}
@@ -17,10 +17,12 @@ body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:
 button{font:inherit;border:0;cursor:pointer}
 .in{max-width:1180px;margin:0 auto;padding:0 max(24px,4vw)}
 
-.hero{position:relative;height:min(64vh,580px);min-height:380px;color:#fff;overflow:hidden;background:#1d3b24}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.15) 65%),linear-gradient(transparent 50%,rgba(0,0,0,.45))}
-.hero .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:44px}
+.hero{position:relative;color:#fff;overflow:hidden;background:#111}
+.slides{position:relative;width:100%;aspect-ratio:2/1;max-height:82vh}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:0;transition:opacity 1.6s ease}
+.slides img.on{opacity:1}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,0) 55%),linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.hero .in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px}
 .tag{align-self:flex-start;background:var(--red);font-weight:800;font-size:14px;padding:6px 10px}
 .tag.end{background:#fff;color:var(--ink)}
 h1{font-size:clamp(36px,5.2vw,60px);font-weight:900;line-height:1.18;letter-spacing:-.03em;margin-top:16px}
@@ -84,6 +86,8 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
 .main.admin{grid-template-columns:minmax(0,1fr) 320px}
 @media(max-width:960px){.main.admin,.main{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media(max-width:720px){
+  .hero .in{position:static;padding-top:20px;padding-bottom:26px}
+  .slides::after{background:linear-gradient(transparent 60%,rgba(0,0,0,.35))}
   .row{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}
   .n{display:none}.row video{grid-column:1/-1}.p{font-size:19px}
   form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form .solid{grid-column:1/-1}
@@ -93,7 +97,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;pa
 </head>
 <body>
 <header class="hero">
-  <img src="hero.jpg" alt="경기 전 원을 그려 모인 MES 선수들">
+  <div class="slides" id="slides" role="img" aria-label="MES 부원 단체 사진"></div>
   <div class="in">
     <span class="tag" id="tag">투표 진행 중</span>
     <h1>최고의<br>명장면</h1>
@@ -263,6 +267,21 @@ async function loadResults() {
       <div class="lr"><span class="k">${i + 1}</span><span class="t">${esc(r.t)}</span><span class="c">${r.n}표</span>
         <span class="lb"><i style="width:${r.n / top * 100}%"></i></span></div>`).join('');
   } catch (e) { $('voters').textContent = '집계를 불러오지 못했습니다. 잠시 후 다시 시도합니다.'; }
+}
+
+/* 대표 사진: 첫 장은 바로, 나머지는 페이지 로드 후 불러와 6초마다 교차 전환 */
+{
+  const box = $('slides'), N = 10;
+  box.innerHTML = Array.from({ length: N }, (_, i) => `<img ${i ? 'data-' : ''}src="hero/${i}.jpg" alt="" class="${i ? '' : 'on'}">`).join('');
+  const imgs = [...box.children];
+  addEventListener('load', () => imgs.forEach(im => { if (im.dataset.src) im.src = im.dataset.src; }));
+  let cur = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const next = (cur + 1) % N;
+    if (!imgs[next].complete || !imgs[next].naturalWidth) return;  /* 아직 안 받은 사진은 건너뛰지 않고 기다린다 */
+    imgs[cur].classList.remove('on'); imgs[next].classList.add('on'); cur = next;
+  }, 6000);
 }
 
 function tick() {
